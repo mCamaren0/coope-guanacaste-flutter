@@ -1,3 +1,4 @@
+import 'package:demo_1/widgets/card_widget.dart';
 import 'package:flutter/material.dart';
 
 class RowWidget extends StatelessWidget {
@@ -6,15 +7,26 @@ class RowWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = 48.0;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      textDirection: rigthToLeft ? TextDirection.rtl : TextDirection.ltr,
-      children: [
-        Icon(Icons.gps_fixed, size: size),
-        Icon(Icons.blender, size: size),
-        Icon(Icons.label, size: size),
-      ],
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        textDirection: rigthToLeft ? TextDirection.rtl : TextDirection.ltr,
+        children: [
+          CardWidget(icon: Icons.abc),
+          CardWidget(icon: Icons.baby_changing_station),
+          CardWidget(icon: Icons.cabin),
+          CardWidget(icon: Icons.dangerous),
+          CardWidget(icon: Icons.e_mobiledata),
+          CardWidget(icon: Icons.face),
+          CardWidget(icon: Icons.gps_fixed),
+          CardWidget(icon: Icons.h_mobiledata),
+          CardWidget(icon: Icons.ice_skating),
+          CardWidget(icon: Icons.javascript),
+          CardWidget(icon: Icons.kayaking),
+          CardWidget(icon: Icons.label),
+        ],
+      ),
     );
   }
 }
