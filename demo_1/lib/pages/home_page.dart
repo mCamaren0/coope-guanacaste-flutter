@@ -1,3 +1,4 @@
+import 'package:demo_1/widgets/image_widget.dart';
 import 'package:demo_1/widgets/increment_widget.dart';
 import 'package:demo_1/widgets/row_widget.dart';
 import 'package:demo_1/widgets/stack_widget.dart';
@@ -13,9 +14,9 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _content = [
     IncrementWidget(),
-    RowWidget(rigthToLeft: true),
+    RowWidget(rigthToLeft: false),
     StackWidget(),
-    Text("Demo", style: TextStyle(fontSize: 50.0)),
+    ImageWidget(),
   ];
 
   int _selectedIndex = 0;

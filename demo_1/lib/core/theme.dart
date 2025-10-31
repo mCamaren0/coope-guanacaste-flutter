@@ -6,6 +6,7 @@ class AppTheme {
       seedColor: Colors.blue,
       brightness: Brightness.dark,
     ),
+    cardTheme: CardThemeData(elevation: 8.0),
   );
 
   static final ThemeData themeLight = ThemeData(
@@ -13,5 +14,6 @@ class AppTheme {
       seedColor: Colors.blue,
       brightness: Brightness.light,
     ),
+    cardTheme: CardThemeData(elevation: 8.0),
   );
 }
