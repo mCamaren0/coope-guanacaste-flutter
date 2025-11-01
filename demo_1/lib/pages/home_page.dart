@@ -1,7 +1,7 @@
+import 'package:demo_1/widgets/equipos_widget.dart';
 import 'package:demo_1/widgets/image_widget.dart';
 import 'package:demo_1/widgets/increment_widget.dart';
 import 'package:demo_1/widgets/row_widget.dart';
-import 'package:demo_1/widgets/stack_widget.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -15,7 +15,7 @@ class _HomePageState extends State<HomePage> {
   final _content = [
     IncrementWidget(),
     RowWidget(rigthToLeft: false),
-    StackWidget(),
+    EquiposWidget(),
     ImageWidget(),
   ];
 
@@ -35,7 +35,7 @@ class _HomePageState extends State<HomePage> {
       ),
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text("Coope 1"),
+        title: Text("Trifasic"),
         actions: [
           IconButton(onPressed: () {}, icon: Icon(Icons.notifications)),
         ],
@@ -53,7 +53,10 @@ class _HomePageState extends State<HomePage> {
         destinations: [
           NavigationDestination(icon: Icon(Icons.add), label: "Contador"),
           NavigationDestination(icon: Icon(Icons.sailing), label: "Fila"),
-          NavigationDestination(icon: Icon(Icons.tab), label: "Pila"),
+          NavigationDestination(
+            icon: Icon(Icons.align_vertical_center_outlined),
+            label: "Equipos",
+          ),
           NavigationDestination(icon: Icon(Icons.face), label: "Texto"),
         ],
       ),

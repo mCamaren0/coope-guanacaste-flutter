@@ -1,0 +1,52 @@
+[
+  {
+    "id": "EQ001",
+    "nombre": "Transformador 15 kVA",
+    "ubicacion": "Subestación Norte",
+    "capacidad": "15 kVA",
+    "tipo": "Transformador",
+    "fabricante": "ABB",
+    "anioInstalacion": 2018,
+    "foto" : "https://fyeel.com.co/18607-large_default/transformador-monofasico-en-aceite-de-15-kva-13200-v-120-240-v-abb-ref-uab0119.jpg"
+  },
+  {
+    "id": "EQ002",
+    "nombre": "Poste de media tensión",
+    "ubicacion": "Avenida Central - Zona 3",
+    "capacidad": "13.2 kV",
+    "tipo": "Poste",
+    "fabricante": "Cemex",
+    "anioInstalacion": 2020,
+    "foto" : "https://www.tecsaqro.com.mx/wp-content/uploads/2022/02/tipos_de_postes_electricos_1.jpg"
+  },
+  {
+    "id": "EQ003",
+    "nombre": "Seccionador trifásico",
+    "ubicacion": "Parque Industrial Sur",
+    "capacidad": "34.5 kV",
+    "tipo": "Interruptor",
+    "fabricante": "Siemens",
+    "anioInstalacion": 2019,
+    "foto" : "https://fyeel.com.co/18607-large_default/transformador-monofasico-en-aceite-de-15-kva-13200-v-120-240-v-abb-ref-uab0119.jpg"
+  },
+  {
+    "id": "EQ004",
+    "nombre": "Línea aérea de distribución",
+    "ubicacion": "Ruta 5 - Kilómetro 12",
+    "capacidad": "13.2 kV",
+    "tipo": "Línea",
+    "fabricante": "N/A",
+    "anioInstalacion": 2016,
+    "foto" : "https://www.tecsaqro.com.mx/wp-content/uploads/2022/02/tipos_de_postes_electricos_1.jpg"
+  },
+  {
+    "id": "EQ005",
+    "nombre": "Banco de capacitores",
+    "ubicacion": "Subestación Oeste",
+    "capacidad": "300 kVAr",
+    "tipo": "Compensador",
+    "fabricante": "Schneider Electric",
+    "anioInstalacion": 2022,
+    "foto" : "https://www.tecsaqro.com.mx/wp-content/uploads/2022/02/tipos_de_postes_electricos_1.jpg"
+  }
+]
