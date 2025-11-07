@@ -1,8 +1,9 @@
-import 'package:demo_1/widgets/equipos_widget.dart';
-import 'package:demo_1/widgets/image_widget.dart';
+import 'package:demo_1/providers/inspeccion_provider.dart';
+import 'package:demo_1/widgets/equipos_list.dart';
 import 'package:demo_1/widgets/increment_widget.dart';
-import 'package:demo_1/widgets/row_widget.dart';
+import 'package:demo_1/widgets/tareas_list.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -12,17 +13,14 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final _content = [
-    IncrementWidget(),
-    RowWidget(rigthToLeft: false),
-    EquiposWidget(),
-    ImageWidget(),
-  ];
+  final _content = [IncrementWidget(), TareasList(), EquiposList()];
 
   int _selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
+    final inspeccion = context.watch<InspeccionProvider>();
+
     // Es un widget que sirve para estructurar una aplicación móvil
     return Scaffold(
       drawer: Drawer(
@@ -37,7 +35,12 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text("Trifasic"),
         actions: [
-          IconButton(onPressed: () {}, icon: Icon(Icons.notifications)),
+          IconButton(
+            onPressed: () => inspeccion.cambiarInspeccion(),
+            icon: inspeccion.active
+                ? Icon(Icons.stop_circle)
+                : Icon(Icons.play_circle),
+          ),
         ],
       ),
       body: Center(
@@ -52,12 +55,11 @@ class _HomePageState extends State<HomePage> {
         },
         destinations: [
           NavigationDestination(icon: Icon(Icons.add), label: "Contador"),
-          NavigationDestination(icon: Icon(Icons.sailing), label: "Fila"),
+          NavigationDestination(icon: Icon(Icons.task), label: "Tareas"),
           NavigationDestination(
             icon: Icon(Icons.align_vertical_center_outlined),
             label: "Equipos",
           ),
-          NavigationDestination(icon: Icon(Icons.face), label: "Texto"),
         ],
       ),
     );

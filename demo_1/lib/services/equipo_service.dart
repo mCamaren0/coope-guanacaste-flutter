@@ -19,6 +19,7 @@ class EquipoService {
       return resultado;
       */
       //Serializar desde data a List de Equipo
+      await Future.delayed(Duration(seconds: 5));
       return data.map((e) => Equipo.fromJson(e)).toList();
     } catch (ex) {
       print(ex);

@@ -7,7 +7,7 @@
     "tipo": "Transformador",
     "fabricante": "ABB",
     "anioInstalacion": 2018,
-    "foto" : "https://fyeel.com.co/18607-large_default/transformador-monofasico-en-aceite-de-15-kva-13200-v-120-240-v-abb-ref-uab0119.jpg"
+    "foto": "https://www.aei.mx/cdn/shop/files/transformador-prolec-monofasico-convencional-2-boquillas-tipo-poste-de-15-kva_349x349.png?v=1700861287"
   },
   {
     "id": "EQ002",
@@ -17,7 +17,7 @@
     "tipo": "Poste",
     "fabricante": "Cemex",
     "anioInstalacion": 2020,
-    "foto" : "https://www.tecsaqro.com.mx/wp-content/uploads/2022/02/tipos_de_postes_electricos_1.jpg"
+    "foto": "https://www.celec.gob.ec/transelectric/wp-content/uploads/2024/07/1-819x1024.png"
   },
   {
     "id": "EQ003",
@@ -27,7 +27,7 @@
     "tipo": "Interruptor",
     "fabricante": "Siemens",
     "anioInstalacion": 2019,
-    "foto" : "https://fyeel.com.co/18607-large_default/transformador-monofasico-en-aceite-de-15-kva-13200-v-120-240-v-abb-ref-uab0119.jpg"
+    "foto": "https://image.made-in-china.com/202f0j00hJkVlyEaANqg/Outdoor-High-Voltage-Disconnect-Switch-ds-.webp"
   },
   {
     "id": "EQ004",
@@ -37,7 +37,7 @@
     "tipo": "Línea",
     "fabricante": "N/A",
     "anioInstalacion": 2016,
-    "foto" : "https://www.tecsaqro.com.mx/wp-content/uploads/2022/02/tipos_de_postes_electricos_1.jpg"
+    "foto": "https://www.elecnor.ec/storage/media/thumbs/822b091165c3a6f7fcbc3423c8e4858fe3566f64"
   },
   {
     "id": "EQ005",
@@ -47,6 +47,156 @@
     "tipo": "Compensador",
     "fabricante": "Schneider Electric",
     "anioInstalacion": 2022,
-    "foto" : "https://www.tecsaqro.com.mx/wp-content/uploads/2022/02/tipos_de_postes_electricos_1.jpg"
+    "foto": "https://electrical-engineering-portal.com/wp-content/uploads/2018/02/reactive-power-compensation-panel-capacitor-bank.jpg"
+  },
+  {
+    "id": "EQ006",
+    "nombre": "Interruptor de vacío 34.5 kV",
+    "ubicacion": "Subestación Central",
+    "capacidad": "34.5 kV",
+    "tipo": "Interruptor",
+    "fabricante": "Siemens",
+    "anioInstalacion": 2017,
+    "foto": "https://www.cnrockwill.com/uploads/content/2022/11/kynHKxSUtGuEdkWD_f30u5kt0fwssh6kuoxklybwnvshrwtrp.jpg"
+  },
+  {
+    "id": "EQ007",
+    "nombre": "Banco de transformadores de potencia 250 kVA",
+    "ubicacion": "Parque Industrial Norte",
+    "capacidad": "250 kVA",
+    "tipo": "Transformador",
+    "fabricante": "Schneider Electric",
+    "anioInstalacion": 2019,
+    "foto": "https://daelim-electric.com/wp-content/uploads/2022/05/250-KVA-Transformer-Specification-1.webp"
+  },
+  {
+    "id": "EQ008",
+    "nombre": "Seccionador de barra 13.2 kV",
+    "ubicacion": "Zona 4 - Avenida 9",
+    "capacidad": "13.2 kV",
+    "tipo": "Seccionador",
+    "fabricante": "ABB",
+    "anioInstalacion": 2021,
+    "foto": "https://i0.wp.com/electricoindustrial.com.ec/wp-content/uploads/2020/11/marco-seccionador.png?fit=700%2C700&ssl=1"
+  },
+  {
+    "id": "EQ009",
+    "nombre": "Poste de distribución de concreto 13.2 kV",
+    "ubicacion": "Ruta 7 - Km 5",
+    "capacidad": "13.2 kV",
+    "tipo": "Poste",
+    "fabricante": "Holcim",
+    "anioInstalacion": 2015,
+    "foto": "https://www.sectorelectricidad.com/wp-content/uploads/2017/09/Postes-Autoportantes.jpg"
+  },
+  {
+    "id": "EQ010",
+    "nombre": "Banco de compensadores 500 kVAr",
+    "ubicacion": "Subestación Este",
+    "capacidad": "500 kVAr",
+    "tipo": "Compensador",
+    "fabricante": "GE Grid",
+    "anioInstalacion": 2020,
+    "foto": "https://image.made-in-china.com/202f0j00OESoaFlKrzke/Three-Phase-Pfc-Power-Factor-Correction-Capacitor-Bank-PFC-300kvar-400V-.webp"
+  },
+  {
+    "id": "EQ011",
+    "nombre": "Transformador seco 45 kVA",
+    "ubicacion": "Edificio Administrativo",
+    "capacidad": "45 kVA",
+    "tipo": "Transformador",
+    "fabricante": "Eaton",
+    "anioInstalacion": 2022,
+    "foto": "https://mrdistel.com/wp-content/uploads/2023/01/Trans-seco-30-150kVA-1024x683.png"
+  },
+  {
+    "id": "EQ012",
+    "nombre": "Interruptor de aceite 11 kV",
+    "ubicacion": "Subestación Sur",
+    "capacidad": "11 kV",
+    "tipo": "Interruptor",
+    "fabricante": "Mitsubishi Electric",
+    "anioInstalacion": 2018,
+    "foto": "https://sc04.alicdn.com/kf/H61719b2860b24298922b918b52277f74T.jpg"
+  },
+  {
+    "id": "EQ013",
+    "nombre": "Aislador de vidrio 34.5 kV",
+    "ubicacion": "Línea aérea Ruta 3",
+    "capacidad": "34.5 kV",
+    "tipo": "Aislador",
+    "fabricante": "NGK Insulators",
+    "anioInstalacion": 2016,
+    "foto": "https://www.eprecsa.mx/wp-content/uploads/2018/05/aisladores-de-vidrio.png"
+  },
+  {
+    "id": "EQ014",
+    "nombre": "Banco de baterías respaldo 48 V",
+    "ubicacion": "Cuarto de Telecomunicaciones",
+    "capacidad": "48 V",
+    "tipo": "Batería",
+    "fabricante": "C&D Technologies",
+    "anioInstalacion": 2021,
+    "foto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSofQQW2nJW9d7i5Rz6Bd7-PR2r6Xz5MYFqEQ&s"
+  },
+  {
+    "id": "EQ015",
+    "nombre": "Transformador de corriente (TC) 600/5 A",
+    "ubicacion": "Subestación Oeste - Gabinete A",
+    "capacidad": "600/5 A",
+    "tipo": "Transformador de medición",
+    "fabricante": "Siemens",
+    "anioInstalacion": 2020,
+    "foto": "https://i0.wp.com/electricoindustrial.com.ec/wp-content/uploads/2020/08/6SL3255-0VA00-4BA1_P_D011_XX_00784J-1.jpg?fit=300%2C368&ssl=1"
+  },
+  {
+    "id": "EQ016",
+    "nombre": "Pararrayos de óxido de zinc 33 kV",
+    "ubicacion": "Entrada Subestación Norte",
+    "capacidad": "33 kV",
+    "tipo": "Pararrayos",
+    "fabricante": "Hawker Siddeley Fuse Company",
+    "anioInstalacion": 2019,
+    "foto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScKxOZBH67A059Se-xlT6knZnz9NUDaal9PQ&s"
+  },
+  {
+    "id": "EQ017",
+    "nombre": "Tablero de distribución 400 A - 480 V",
+    "ubicacion": "Sala de Control",
+    "capacidad": "400 A / 480 V",
+    "tipo": "Panel",
+    "fabricante": "Schneider Electric",
+    "anioInstalacion": 2022,
+    "foto": "https://download.schneider-electric.com/files?p_Doc_Ref=7266_main&p_File_Type=rendition_369_jpg&default_image=DefaultProductImage.png"
+  },
+  {
+    "id": "EQ018",
+    "nombre": "Línea subterránea de 15 kV (tubería pre-aislada)",
+    "ubicacion": "Tramo B - Zona 2",
+    "capacidad": "15 kV",
+    "tipo": "Línea subterránea",
+    "fabricante": "nVent ERIFLEX",
+    "anioInstalacion": 2017,
+    "foto": "https://multimedia01.s3.us-east-2.amazonaws.com/Produccion/tiendas/172/productos/40663/16ef1607757eaf3646e2cf51002aa1ac.webp"
+  },
+  {
+    "id": "EQ019",
+    "nombre": "Transformador auto-transformador 1000 kVA",
+    "ubicacion": "Planta de Tratamiento de Agua",
+    "capacidad": "1000 kVA",
+    "tipo": "Auto-Transformador",
+    "fabricante": "ABB",
+    "anioInstalacion": 2015,
+    "foto": "https://s.alicdn.com/@sc04/kf/H45b776f0a4d74fba9c1160be13530777o/Oil-Immersed-Power-Distribution-Transformer-33KV-100KVA-200KVA-300KVA-400KVA-500KVA-800KVA-1000KVA-1500KVA-3-Phase-TRANSFORMER.png_300x300.jpg"
+  },
+  {
+    "id": "EQ020",
+    "nombre": "Regulador de tensión 34.5 kV",
+    "ubicacion": "Subestación Este - Gabinete C",
+    "capacidad": "34.5 kV",
+    "tipo": "Regulador",
+    "fabricante": "GE Grid",
+    "anioInstalacion": 2020,
+    "foto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzM-qUBoselcvOn7G30L-s5thifJSIM76HgA&s"
   }
 ]
