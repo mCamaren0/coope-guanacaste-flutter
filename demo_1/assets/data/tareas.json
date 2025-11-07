@@ -1,0 +1,22 @@
+[
+  {
+    "titulo": "Verificar uso de EPP",
+    "descripcion": "Asegurarse de que todos los operarios utilicen casco, guantes y botas dieléctricas."
+  },
+  {
+    "titulo": "Inspeccionar herramientas aisladas",
+    "descripcion": "Revisar el estado de aislamiento de las herramientas antes de iniciar la jornada."
+  },
+  {
+    "titulo": "Revisar señalización de área de trabajo",
+    "descripcion": "Colocar conos o cintas de seguridad para delimitar la zona."
+  },
+  {
+    "titulo": "Confirmar bloqueo y etiquetado (LOTO)",
+    "descripcion": "Aplicar procedimientos LOTO antes de intervenir equipos energizados."
+  },
+  {
+    "titulo": "Verificar condiciones climáticas",
+    "descripcion": "Evitar trabajos en altura durante lluvia o tormenta eléctrica."
+  }
+]

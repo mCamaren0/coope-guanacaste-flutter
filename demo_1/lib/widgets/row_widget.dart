@@ -1,4 +1,4 @@
-import 'package:demo_1/widgets/card_widget.dart';
+import 'package:demo_1/widgets/equipo_icon.dart';
 import 'package:flutter/material.dart';
 
 class RowWidget extends StatelessWidget {
@@ -13,18 +13,20 @@ class RowWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         textDirection: rigthToLeft ? TextDirection.rtl : TextDirection.ltr,
         children: [
-          CardWidget(icon: Icons.abc),
-          CardWidget(icon: Icons.baby_changing_station),
-          CardWidget(icon: Icons.cabin),
-          CardWidget(icon: Icons.dangerous),
-          CardWidget(icon: Icons.e_mobiledata),
-          CardWidget(icon: Icons.face),
-          CardWidget(icon: Icons.gps_fixed),
-          CardWidget(icon: Icons.h_mobiledata),
-          CardWidget(icon: Icons.ice_skating),
-          CardWidget(icon: Icons.javascript),
-          CardWidget(icon: Icons.kayaking),
-          CardWidget(icon: Icons.label),
+          /*EquipoIcon(icon: Icons.electric_meter), //Transformador
+          EquipoIcon(icon: Icons.electric_bolt), //Poste
+          EquipoIcon(icon: Icons.toggle_on), //Interruptor
+          EquipoIcon(icon: Icons.linear_scale), //Línea
+          EquipoIcon(icon: Icons.battery_charging_full), //Compensador
+          EquipoIcon(icon: Icons.segment), //Seccionador
+          EquipoIcon(icon: Icons.block), //Aislador
+          EquipoIcon(icon: Icons.battery_full), //Batería
+          EquipoIcon(icon: Icons.speed), //Transformador de medición
+          EquipoIcon(icon: Icons.flash_on), //Pararrayos
+          EquipoIcon(icon: Icons.dashboard), //Panel
+          EquipoIcon(icon: Icons.arrow_downward), //Línea subterránea
+          EquipoIcon(icon: Icons.sync_alt), //Auto-Transformador
+          EquipoIcon(icon: Icons.tune), // Regulador*/
         ],
       ),
     );
