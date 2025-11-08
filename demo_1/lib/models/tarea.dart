@@ -1,16 +1,17 @@
 import 'package:equatable/equatable.dart';
 
+// ignore: must_be_immutable
 class Tarea extends Equatable {
   final int? id;
   final String titulo;
   final String descripcion;
-  final int realizada;
+  int realizada;
 
-  const Tarea({
+  Tarea({
     this.id,
     required this.titulo,
     required this.descripcion,
-    this.realizada = 0,
+    required this.realizada,
   });
 
   factory Tarea.fromJson(Map<String, dynamic> json) => Tarea(

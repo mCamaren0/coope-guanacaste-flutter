@@ -1,4 +1,3 @@
-import 'package:demo_1/widgets/equipo_icon.dart';
 import 'package:flutter/material.dart';
 
 class RowWidget extends StatelessWidget {

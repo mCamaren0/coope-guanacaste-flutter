@@ -1,4 +1,5 @@
 import 'package:demo_1/providers/inspeccion_provider.dart';
+import 'package:demo_1/providers/tarea_provider.dart';
 import 'package:demo_1/widgets/equipos_list.dart';
 import 'package:demo_1/widgets/increment_widget.dart';
 import 'package:demo_1/widgets/tareas_list.dart';
@@ -16,6 +17,37 @@ class _HomePageState extends State<HomePage> {
   final _content = [IncrementWidget(), TareasList(), EquiposList()];
 
   int _selectedIndex = 0;
+
+  void _revisarInspeccion() {
+    final tareasProvider = context.read<TareaProvider>();
+    final hayTareasPendientes = tareasProvider.tareas.any(
+      (tarea) => tarea.realizada == 0,
+    );
+    if (hayTareasPendientes) {
+      showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text("Importante"),
+            content: Text(
+              "Existen tareas pendientes por completar en esta inspección.",
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text("Aceptar"),
+              ),
+            ],
+          );
+        },
+      );
+    } else {
+      // Finalizar la inspección
+      final inspeccion = context.read<InspeccionProvider>();
+      inspeccion.finalizarInspeccion();
+      tareasProvider.limpiarTareas();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +67,13 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text("Trifasic"),
         actions: [
-          IconButton(
-            onPressed: () => inspeccion.cambiarInspeccion(),
-            icon: inspeccion.active
-                ? Icon(Icons.stop_circle)
-                : Icon(Icons.play_circle),
-          ),
+          inspeccion.active
+              ? IconButton(
+                  tooltip: "Finalizar inspección",
+                  onPressed: () => _revisarInspeccion(),
+                  icon: Icon(Icons.stop_circle),
+                )
+              : SizedBox.shrink(), // Widget vacío
         ],
       ),
       body: Center(
@@ -51,7 +84,11 @@ class _HomePageState extends State<HomePage> {
         selectedIndex: _selectedIndex,
         onDestinationSelected: (int index) {
           _selectedIndex = index;
-          setState(() {});
+          // Verificar que el widget sigue montado en el árbol de widgets
+          if (mounted) {
+            // Actualizar el estado para reflejar el cambio en la interfaz
+            setState(() {});
+          }
         },
         destinations: [
           NavigationDestination(icon: Icon(Icons.add), label: "Contador"),

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class EquiposList extends StatelessWidget {
   const EquiposList({super.key});
 
-  _loadEquipos() async {
+  Future<List<Equipo>> _loadEquipos() async {
     EquipoService equipoService = EquipoService();
     return await equipoService.loadEquipos();
   }

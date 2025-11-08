@@ -34,7 +34,7 @@ class InspeccionProvider extends ChangeNotifier {
     });
   }
 
-  void finaizarInspeccion() {
+  void finalizarInspeccion() {
     _active = false;
     PreferenciasUsuario.instance.guardarEstadoInspeccion(_active).then((_) {
       notifyListeners(); // Notifica el cambio en el provider

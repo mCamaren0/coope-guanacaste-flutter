@@ -1,5 +1,6 @@
 import 'package:demo_1/providers/inspeccion_provider.dart';
 import 'package:demo_1/providers/tarea_provider.dart';
+import 'package:demo_1/widgets/tarea_item_list.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -20,15 +21,18 @@ class TareasList extends StatelessWidget {
     // Obtener la lista de tareas desde el proveedor
     final tareas = context.watch<TareaProvider>().tareas;
     return inspeccion.active
-        ? ListView.builder(
-            itemCount: tareas.length,
-            itemBuilder: (context, index) {
-              final tarea = tareas[index];
-              return ListTile(
-                title: Text(tarea.titulo),
-                subtitle: Text(tarea.descripcion),
-              );
-            },
+        ? Scaffold(
+            body: ListView.builder(
+              itemCount: tareas.length,
+              itemBuilder: (context, index) {
+                final tarea = tareas[index];
+                return TareaItemList(tarea: tarea);
+              },
+            ),
+            floatingActionButton: FloatingActionButton(
+              onPressed: () {},
+              child: Icon(Icons.add),
+            ),
           )
         : Center(
             child: ElevatedButton(
