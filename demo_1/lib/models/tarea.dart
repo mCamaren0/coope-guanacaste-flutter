@@ -4,13 +4,13 @@ class Tarea extends Equatable {
   final int? id;
   final String titulo;
   final String descripcion;
-  final bool realizada;
+  final int realizada;
 
   const Tarea({
     this.id,
     required this.titulo,
     required this.descripcion,
-    this.realizada = false,
+    this.realizada = 0,
   });
 
   factory Tarea.fromJson(Map<String, dynamic> json) => Tarea(
@@ -19,6 +19,9 @@ class Tarea extends Equatable {
     descripcion: json["descripcion"],
     realizada: json["realizada"],
   );
+
+  factory Tarea.fromEmpty(String titulo, String descripcion) =>
+      Tarea(titulo: titulo, descripcion: descripcion, realizada: 0);
 
   @override
   List<Object?> get props => [id, titulo, descripcion, realizada];

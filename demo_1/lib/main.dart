@@ -2,6 +2,7 @@ import 'package:demo_1/core/theme.dart';
 import 'package:demo_1/pages/equipo_detail_page.dart';
 import 'package:demo_1/pages/home_page.dart';
 import 'package:demo_1/providers/inspeccion_provider.dart';
+import 'package:demo_1/providers/tarea_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -15,7 +16,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => InspeccionProvider())],
+      providers: [
+        ChangeNotifierProvider(create: (_) => InspeccionProvider()),
+        ChangeNotifierProvider(create: (_) => TareaProvider()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Trifasic',
