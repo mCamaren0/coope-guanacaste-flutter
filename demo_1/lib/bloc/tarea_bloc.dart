@@ -1,11 +1,11 @@
 import 'package:demo_1/bloc/tarea_event.dart';
 import 'package:demo_1/bloc/tarea_state.dart';
-import 'package:demo_1/database/tarea_database.dart';
 import 'package:demo_1/models/tarea.dart';
+import 'package:demo_1/services/tarea_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TareaBloc extends Bloc<TareaEvent, TareaState> {
-  final db = TareaDatabase.instance;
+  final service = TareaService();
 
   TareaBloc() : super(TareaInit()) {
     on<TareaCrearRegistro>(_onTareaCrearRegistro);
@@ -26,7 +26,7 @@ class TareaBloc extends Bloc<TareaEvent, TareaState> {
         descripcion: event.descripcion,
         realizada: 0,
       );
-      await db.insertarTarea(nuevaTarea);
+      await service.insertarTarea(nuevaTarea);
       // Indica que el registro ha sido creado
       emit(TareaCreated());
     } catch (ex) {
