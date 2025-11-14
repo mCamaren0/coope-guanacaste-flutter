@@ -74,4 +74,16 @@ class TareaService {
     // Elimina todas las tareas de la tabla
     await db.delete('tareas');
   }
+
+  Future<List<Tarea>> filtrarTareas(String criterio) async {
+    final db = await persistence.database;
+
+    final result = await db.query(
+      'tareas',
+      where: 'titulo LIKE ? OR descripcion LIKE ?',
+      whereArgs: ['%$criterio%', '%$criterio%'],
+    );
+
+    return result.map((json) => Tarea.fromJson(json)).toList();
+  }
 }

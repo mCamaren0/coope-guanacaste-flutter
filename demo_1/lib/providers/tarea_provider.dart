@@ -14,6 +14,10 @@ class TareaProvider extends ChangeNotifier {
   List<Tarea> _tareas = [];
   List<Tarea> get tareas => _tareas;
 
+  // Lista de tareas filtradas por un criterio de búsqueda
+  List<Tarea> _tareasFiltradas = [];
+  List<Tarea> get tareasFiltradas => _tareasFiltradas;
+
   // Método para cargar las tareas desde la base de datos
   Future<void> cargarTareas() async {
     _tareas = await service.obtenerTareas();
@@ -45,6 +49,9 @@ class TareaProvider extends ChangeNotifier {
   Future<void> eliminarTarea(int id) async {
     await service.eliminarTarea(id);
     _tareas.removeWhere((tarea) => tarea.id == id);
+    if (_tareasFiltradas.isNotEmpty) {
+      _tareasFiltradas.removeWhere((tarea) => tarea.id == id);
+    }
     notifyListeners(); // Notifica a los oyentes que las tareas han cambiado
   }
 
@@ -58,5 +65,11 @@ class TareaProvider extends ChangeNotifier {
   Future<void> limpiarTareas() async {
     await service.eliminarTareas();
     cargarTareas(); // Recarga las tareas después de eliminar todas
+  }
+
+  // Método para filtrar tareas por un criterio de búsqueda
+  Future<void> filtrarTareas(String criterio) async {
+    _tareasFiltradas = await service.filtrarTareas(criterio);
+    notifyListeners(); // Notifica a los oyentes que las tareas filtradas han cambiado
   }
 }
