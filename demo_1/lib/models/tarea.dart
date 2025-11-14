@@ -1,16 +1,17 @@
 import 'package:equatable/equatable.dart';
 
+// ignore: must_be_immutable
 class Tarea extends Equatable {
   final int? id;
   final String titulo;
   final String descripcion;
-  final bool realizada;
+  int realizada;
 
-  const Tarea({
+  Tarea({
     this.id,
     required this.titulo,
     required this.descripcion,
-    this.realizada = false,
+    required this.realizada,
   });
 
   factory Tarea.fromJson(Map<String, dynamic> json) => Tarea(
@@ -19,6 +20,9 @@ class Tarea extends Equatable {
     descripcion: json["descripcion"],
     realizada: json["realizada"],
   );
+
+  factory Tarea.fromEmpty(String titulo, String descripcion) =>
+      Tarea(titulo: titulo, descripcion: descripcion, realizada: 0);
 
   @override
   List<Object?> get props => [id, titulo, descripcion, realizada];
