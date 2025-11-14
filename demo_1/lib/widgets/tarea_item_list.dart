@@ -12,19 +12,17 @@ class TareaItemList extends StatelessWidget {
     final provider = context.read<TareaProvider>();
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
-      child: Card(
-        child: ListTile(
-          title: Text(tarea.titulo),
-          subtitle: Text(tarea.descripcion),
-          leading: Icon(Icons.task),
-          trailing: Checkbox(
-            value: tarea.realizada == 1,
-            onChanged: (value) {
-              // Aquí se podría actualizar el estado de la tarea
-              tarea.realizada = value! ? 1 : 0;
-              provider.actualizarTarea(tarea);
-            },
-          ),
+      child: ListTile(
+        title: Text(tarea.titulo),
+        subtitle: Text(tarea.descripcion),
+        leading: Icon(Icons.task),
+        trailing: Checkbox(
+          value: tarea.realizada == 1,
+          onChanged: (value) {
+            // Aquí se podría actualizar el estado de la tarea
+            tarea.realizada = value! ? 1 : 0;
+            provider.actualizarTarea(tarea);
+          },
         ),
       ),
     );
