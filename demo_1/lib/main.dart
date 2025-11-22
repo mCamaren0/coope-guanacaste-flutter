@@ -1,9 +1,15 @@
-import 'package:demo_1/bloc/tarea_bloc.dart';
+import 'package:demo_1/api/mantenimiento_api.dart';
+import 'package:demo_1/bloc/mantenimiento/form/mantenimiento_form_cubit.dart';
+import 'package:demo_1/bloc/mantenimiento/list/mantenimiento_list_cubit.dart';
+import 'package:demo_1/bloc/tarea/tarea_bloc.dart';
 import 'package:demo_1/core/theme.dart';
 import 'package:demo_1/pages/equipo_detail_page.dart';
 import 'package:demo_1/pages/home_page.dart';
+import 'package:demo_1/pages/mantenimiento_form.dart';
 import 'package:demo_1/providers/inspeccion_provider.dart';
 import 'package:demo_1/providers/tarea_provider.dart';
+import 'package:demo_1/repository/mantenimiento_repository_impl.dart';
+import 'package:demo_1/services/equipo_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
@@ -18,8 +24,18 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      // El registro del Bloc a nivel de la aplicación
-      providers: [BlocProvider<TareaBloc>(create: (context) => TareaBloc())],
+      // El registro del Bloc a nivel de la aplicación DI
+      providers: [
+        BlocProvider<TareaBloc>(create: (context) => TareaBloc()),
+        BlocProvider<MantenimientoFormCubit>(
+          create: (context) =>
+              MantenimientoFormCubit(_getRepository(), EquipoService()),
+        ),
+        BlocProvider<MantenimientoListCubit>(
+          create: (context) =>
+              MantenimientoListCubit(repository: _getRepository()),
+        ),
+      ],
       child: MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (_) => InspeccionProvider()),
@@ -37,9 +53,14 @@ class MyApp extends StatelessWidget {
           routes: {
             "/": (context) => HomePage(),
             "/equipo": (context) => EquipoDetailPage(),
+            "/mantenimiento": (context) => MantenimientoForm(),
           },
         ),
       ),
     );
+  }
+
+  MantenimientoRepositoryImpl _getRepository() {
+    return MantenimientoRepositoryImpl(MantenimientoApi());
   }
 }

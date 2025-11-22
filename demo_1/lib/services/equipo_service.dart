@@ -11,15 +11,6 @@ class EquipoService {
       );
       //Decodificar el string en una List
       final data = json.decode(response) as List;
-      /*
-      List<Equipo> resultado = [];
-      for (var o in data) {
-        resultado.add(Equipo.fromJson(o));
-      }
-      return resultado;
-      */
-      //Serializar desde data a List de Equipo
-      await Future.delayed(Duration(seconds: 5));
       return data.map((e) => Equipo.fromJson(e)).toList();
     } catch (ex) {
       print(ex);

@@ -1,7 +1,7 @@
 import 'package:demo_1/providers/inspeccion_provider.dart';
 import 'package:demo_1/providers/tarea_provider.dart';
 import 'package:demo_1/widgets/equipos_list.dart';
-import 'package:demo_1/widgets/increment_widget.dart';
+import 'package:demo_1/widgets/mantenimiento_list.dart';
 import 'package:demo_1/widgets/tareas_list.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,7 +14,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final _content = [IncrementWidget(), TareasList(), EquiposList()];
+  final _content = [MantenimientoList(), TareasList(), EquiposList()];
 
   int _selectedIndex = 0;
 

@@ -1,5 +1,5 @@
-import 'package:demo_1/bloc/tarea_event.dart';
-import 'package:demo_1/bloc/tarea_state.dart';
+import 'package:demo_1/bloc/tarea/tarea_event.dart';
+import 'package:demo_1/bloc/tarea/tarea_state.dart';
 import 'package:demo_1/models/tarea.dart';
 import 'package:demo_1/services/tarea_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

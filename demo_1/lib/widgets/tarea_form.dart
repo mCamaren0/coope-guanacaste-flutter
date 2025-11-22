@@ -1,25 +1,20 @@
-import 'package:demo_1/bloc/tarea_bloc.dart';
-import 'package:demo_1/bloc/tarea_event.dart';
-import 'package:demo_1/bloc/tarea_state.dart';
+import 'package:demo_1/bloc/tarea/tarea_bloc.dart';
+import 'package:demo_1/bloc/tarea/tarea_event.dart';
+import 'package:demo_1/bloc/tarea/tarea_state.dart';
 import 'package:demo_1/providers/tarea_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class TareaForm extends StatefulWidget {
-  const TareaForm({super.key});
+class TareaForm extends StatelessWidget {
+  TareaForm({super.key});
 
-  @override
-  State<TareaForm> createState() => _TareaFormState();
-}
-
-class _TareaFormState extends State<TareaForm> {
   // Clave para el formulario y vincular el estado del Form
   final _formKey = GlobalKey<FormState>();
   // Controladores para los campos de texto
   final _tituloController = TextEditingController();
   final _descripcionController = TextEditingController();
 
-  void _submitForm() {
+  void _submitForm(BuildContext context) {
     if (_formKey.currentState!.validate()) {
       // Obtener el Bloc de Tarea
       final tareaBloc = context.read<TareaBloc>();
@@ -102,7 +97,7 @@ class _TareaFormState extends State<TareaForm> {
                   SizedBox(height: 35),
                   ElevatedButton(
                     //Si la tarea se está creando, deshabilita el botón
-                    onPressed: loading ? null : () => _submitForm(),
+                    onPressed: loading ? null : () => _submitForm(context),
                     child: Text('Guardar'),
                   ),
                   if (loading) ...[
