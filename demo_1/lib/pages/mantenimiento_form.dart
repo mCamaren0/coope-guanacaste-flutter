@@ -5,6 +5,7 @@ import 'package:demo_1/models/equipo.dart';
 import 'package:flutter/material.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 
 class MantenimientoForm extends StatelessWidget {
   MantenimientoForm({super.key});
@@ -55,61 +56,69 @@ class MantenimientoForm extends StatelessWidget {
                     maxLines: 3,
                     onChanged: (value) => cubit.setDescripcion(value),
                   ),
-                  TitleField(title: "Equipo"),
-                  // [state] atributo propio del Cubit desde se puede acceder a los valores definidos en el MantenimientoFormState
-                  isLoading
-                      ? CircularProgressIndicator()
-                      : DropdownSearch<Equipo>(
-                          key: dropDownKey,
-                          selectedItem: state.equipoSeleccionado,
-                          items: (filter, props) => state.equipos,
-                          onChanged: (value) => cubit.setEquipo(value),
-                          itemAsString: (Equipo? u) =>
-                              u == null ? '' : "${u.id} - ${u.nombre}",
-                          compareFn: (item1, item2) => item1.id == item2.id,
-                          decoratorProps: DropDownDecoratorProps(
-                            decoration: InputDecoration(
-                              labelText: 'Seleccionar: ',
-                              border: InputBorder.none,
-                            ),
-                          ),
-                          popupProps: PopupProps.menu(
-                            showSearchBox: true,
-                            searchFieldProps: TextFieldProps(
-                              decoration: InputDecoration(
-                                contentPadding: EdgeInsets.all(12),
-                                hintText: "Buscar equipo",
+
+                  ExpansionTile(
+                    title: TitleField(title: "Detalles"),
+                    children: [
+                      TitleField(title: "Equipo"),
+                      // [state] atributo propio del Cubit desde se puede acceder a los valores definidos en el MantenimientoFormState
+                      isLoading
+                          ? CircularProgressIndicator()
+                          : DropdownSearch<Equipo>(
+                              key: dropDownKey,
+                              selectedItem: state.equipoSeleccionado,
+                              items: (filter, props) => state.equipos,
+                              onChanged: (value) => cubit.setEquipo(value),
+                              itemAsString: (Equipo? u) =>
+                                  u == null ? '' : "${u.id} - ${u.nombre}",
+                              compareFn: (item1, item2) => item1.id == item2.id,
+                              decoratorProps: DropDownDecoratorProps(
+                                decoration: InputDecoration(
+                                  labelText: 'Seleccionar: ',
+                                  border: InputBorder.none,
+                                ),
+                              ),
+                              popupProps: PopupProps.menu(
+                                showSearchBox: true,
+                                searchFieldProps: TextFieldProps(
+                                  decoration: InputDecoration(
+                                    contentPadding: EdgeInsets.all(12),
+                                    hintText: "Buscar equipo",
+                                  ),
+                                ),
+                                fit: FlexFit.loose,
+                                constraints: BoxConstraints(),
                               ),
                             ),
-                            fit: FlexFit.loose,
-                            constraints: BoxConstraints(),
-                          ),
-                        ),
 
-                  TitleField(title: "Prioridad"),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: Prioridades.values
-                        .map(
-                          (p) => RadioMenuButton<Prioridades>(
-                            value: p,
-                            groupValue: state.prioridad,
-                            onChanged: (value) => cubit.setPrioridad(p),
-                            child: Text(p.name.toString().toUpperCase()),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                  // Dropdown para Tipo de Mantenimiento
-                  TitleField(title: "Tipo de Mantenimiento"),
-                  DropdownButtonFormField<String>(
-                    items: kTipos
-                        .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                        .toList(),
-                    onChanged: (value) => cubit.setTipo(value!),
-                    decoration: InputDecoration(
-                      labelText: 'Seleccione el tipo',
-                    ),
+                      TitleField(title: "Prioridad"),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: Prioridades.values
+                            .map(
+                              (p) => RadioMenuButton<Prioridades>(
+                                value: p,
+                                groupValue: state.prioridad,
+                                onChanged: (value) => cubit.setPrioridad(p),
+                                child: Text(p.name.toString().toUpperCase()),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                      // Dropdown para Tipo de Mantenimiento
+                      TitleField(title: "Tipo de Mantenimiento"),
+                      DropdownButtonFormField<String>(
+                        items: kTipos
+                            .map(
+                              (e) => DropdownMenuItem(value: e, child: Text(e)),
+                            )
+                            .toList(),
+                        onChanged: (value) => cubit.setTipo(value!),
+                        decoration: InputDecoration(
+                          labelText: 'Seleccione el tipo',
+                        ),
+                      ),
+                    ],
                   ),
                   ExpansionTile(
                     title: TitleField(title: "Fallas Detectadas"),
@@ -123,7 +132,38 @@ class MantenimientoForm extends StatelessWidget {
                       );
                     }).toList(),
                   ),
-
+                  ExpansionTile(
+                    title: TitleField(title: "Evidencias"),
+                    children: [
+                      state.imagenInicial != null
+                          ? Image.file(state.imagenInicial!, height: 200)
+                          : SizedBox.shrink(),
+                      SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Tooltip(
+                            message: "Tomar Foto",
+                            child: ElevatedButton(
+                              onPressed: () =>
+                                  cubit.pickImage(ImageSource.camera),
+                              child: const Icon(Icons.camera_alt),
+                            ),
+                          ),
+                          SizedBox(width: 20),
+                          Tooltip(
+                            message: "Seleccionar Foto",
+                            child: ElevatedButton(
+                              onPressed: () =>
+                                  cubit.pickImage(ImageSource.gallery),
+                              child: const Icon(Icons.photo_library),
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 10),
+                    ],
+                  ),
                   SizedBox(height: 40),
                   Center(
                     child: ElevatedButton(

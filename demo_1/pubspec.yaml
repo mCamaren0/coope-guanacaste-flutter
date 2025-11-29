@@ -41,6 +41,12 @@ dependencies:
   flutter_bloc: ^9.1.1
   http: ^1.6.0
   dropdown_search: ^6.0.2
+  timeago: ^3.7.1
+  image_picker: ^1.2.1
+  firebase_core: ^4.2.1
+  firebase_storage: ^13.0.4
+  cloud_firestore: ^6.1.0
+
 
 dev_dependencies:
   flutter_test:

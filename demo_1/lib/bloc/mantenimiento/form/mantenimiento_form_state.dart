@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:demo_1/core/constants.dart';
 import 'package:demo_1/models/equipo.dart';
 import 'package:equatable/equatable.dart';
@@ -11,6 +13,7 @@ class MantenimientoFormState extends Equatable {
 
   final List<Equipo> equipos;
   final Equipo? equipoSeleccionado;
+  final File? imagenInicial;
 
   final Prioridades? prioridad;
   final String? descripcion;
@@ -24,6 +27,7 @@ class MantenimientoFormState extends Equatable {
     this.errorMessage,
     this.equipos = const [],
     this.equipoSeleccionado,
+    this.imagenInicial,
     this.prioridad = Prioridades.alta,
     this.descripcion,
     this.tipo,
@@ -39,6 +43,7 @@ class MantenimientoFormState extends Equatable {
 
     List<Equipo>? equipos, // Lista de equipos de la empresa
     Equipo? equipoSeleccionado, // Equipo seleccionado en el formulario
+    File? imagenInicial,
 
     Prioridades? prioridad,
     String? descripcion,
@@ -52,6 +57,7 @@ class MantenimientoFormState extends Equatable {
       errorMessage: errorMessage ?? this.errorMessage,
       equipos: equipos ?? this.equipos,
       equipoSeleccionado: equipoSeleccionado ?? this.equipoSeleccionado,
+      imagenInicial: imagenInicial ?? this.imagenInicial,
       prioridad: prioridad ?? this.prioridad,
       descripcion: descripcion ?? this.descripcion,
       tipo: tipo ?? this.tipo,
@@ -67,6 +73,7 @@ class MantenimientoFormState extends Equatable {
     errorMessage,
     equipos,
     equipoSeleccionado,
+    imagenInicial,
     prioridad,
     descripcion,
     tipo,

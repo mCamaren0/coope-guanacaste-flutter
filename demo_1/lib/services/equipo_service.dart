@@ -1,6 +1,7 @@
 import 'package:demo_1/models/equipo.dart';
 import 'package:flutter/services.dart';
 import 'dart:convert';
+import 'dart:developer' as developer;
 
 class EquipoService {
   Future<List<Equipo>> loadEquipos() async {
@@ -11,9 +12,10 @@ class EquipoService {
       );
       //Decodificar el string en una List
       final data = json.decode(response) as List;
+      developer.log('Equipos loaded: $data');
       return data.map((e) => Equipo.fromJson(e)).toList();
     } catch (ex) {
-      print(ex);
+      developer.log('Error loading equipos: $ex', error: ex);
       return [];
     }
   }

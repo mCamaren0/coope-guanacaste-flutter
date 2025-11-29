@@ -1,10 +1,15 @@
 import 'package:demo_1/bloc/mantenimiento/list/mantenimiento_list_cubit.dart';
 import 'package:demo_1/bloc/mantenimiento/list/mantenimiento_list_state.dart';
+import 'package:demo_1/widgets/mantenimiento_item_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MantenimientoList extends StatelessWidget {
   const MantenimientoList({super.key});
+
+  Future<void> _reloadMantenimientos(BuildContext context) async {
+    await context.read<MantenimientoListCubit>().loadMantenimientos();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,15 +25,17 @@ class MantenimientoList extends StatelessWidget {
               ? const Center(child: CircularProgressIndicator())
               : errorMessage != null
               ? Center(child: Text('Error: $errorMessage'))
-              : ListView.builder(
-                  itemCount: mantenimientos.length,
-                  itemBuilder: (context, index) {
-                    final mantenimiento = mantenimientos[index];
-                    return ListTile(
-                      title: Text(mantenimiento.descripcion),
-                      subtitle: Text(mantenimiento.equipoId),
-                    );
+              : RefreshIndicator(
+                  onRefresh: () async {
+                    _reloadMantenimientos(context);
                   },
+                  child: ListView.separated(
+                    itemCount: mantenimientos.length,
+                    itemBuilder: (context, index) => MantenimientoItemList(
+                      mantenimiento: mantenimientos[index],
+                    ),
+                    separatorBuilder: (context, index) => const Divider(),
+                  ),
                 );
         },
       ),

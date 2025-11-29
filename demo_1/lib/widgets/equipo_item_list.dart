@@ -1,4 +1,5 @@
 import 'package:demo_1/models/equipo.dart';
+import 'package:demo_1/pages/equipo_page.dart';
 import 'package:demo_1/widgets/equipo_icon.dart';
 import 'package:flutter/material.dart';
 
@@ -16,13 +17,13 @@ class EquipoItemList extends StatelessWidget {
           onTap: () {
             // Caso 1. Utilizando EquipoPage con el modelo como parámetro
             // Navegar desde el listado hacia el detalle enviando el elemento como parámetro
-            /*Navigator.push(
+            Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => EquipoPage(equipo: equipo)),
-            );*/
+            );
 
-            // Caso 2. Utilizando EquipoRoutePage con el modelo como argumento
-            Navigator.pushNamed(context, "/equipo", arguments: equipo);
+            // Caso 2. Utilizando EquipoDetailPage con el modelo como argumento
+            // Navigator.pushNamed(context, "/equipo", arguments: equipo);
           },
           leading: EquipoIcon(tipo: equipo.tipo, size: 24.0),
           title: Text(equipo.nombre),

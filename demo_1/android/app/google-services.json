@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "544155003036",
+    "project_id": "trifasic-backend-4dc04",
+    "storage_bucket": "trifasic-backend-4dc04.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:544155003036:android:b6657539a78b0b876a2559",
+        "android_client_info": {
+          "package_name": "com.example.demo_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhz5rbHbwzrZkL2F-jWigA5wZyE9TnYmE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

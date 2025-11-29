@@ -66,6 +66,7 @@ class Mantenimiento extends Equatable {
     "estado": estado,
     "fallas": List<dynamic>.from(fallas.map((x) => x)),
     "inspectorId": inspectorId,
+    "fotoInicialUrl": fotoInicialUrl,
   };
 
   @override

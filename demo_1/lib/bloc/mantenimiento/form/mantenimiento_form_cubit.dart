@@ -1,24 +1,41 @@
 // Gestionar la lógica del formulario UI de mantenimiento
+import 'dart:io';
+
 import 'package:demo_1/bloc/mantenimiento/form/mantenimiento_form_state.dart';
 import 'package:demo_1/core/constants.dart';
 import 'package:demo_1/models/equipo.dart';
 import 'package:demo_1/models/mantenimiento.dart';
 import 'package:demo_1/repository/mantenimiento_repository.dart';
 import 'package:demo_1/services/equipo_service.dart';
+import 'package:demo_1/services/imagen_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
+
+// Librerías para la gestión del Estado en Flutter
+// Bloc + Cubit + Provider
+// Riverpood
+// GetX
 
 class MantenimientoFormCubit extends Cubit<MantenimientoFormState> {
   // Instancia del repositorio de mantenimiento
   final MantenimientoRepository repository;
   final EquipoService equipoService;
+  final ImagenService imagenService;
 
   // Constructor que inicializa el estado inicial del formulario
-  MantenimientoFormCubit(this.repository, this.equipoService)
-    : super(MantenimientoFormState()) {
+  MantenimientoFormCubit(
+    this.repository,
+    this.equipoService,
+    this.imagenService,
+  ) : super(MantenimientoFormState()) {
     loadEquipos();
   }
 
   bool get isFormValid {
+    if (state.imagenInicial == null) {
+      return false;
+    }
+
     return state.equipoSeleccionado != null &&
         (state.descripcion != null && state.descripcion!.isNotEmpty) &&
         (state.tipo != null && state.tipo!.isNotEmpty);
@@ -34,11 +51,17 @@ class MantenimientoFormCubit extends Cubit<MantenimientoFormState> {
     try {
       // Indica que se está enviando el formulario
       emit(state.copyWith(isSubmitting: true, errorMessage: null));
-      await Future.delayed(Duration(seconds: 3));
 
       // El operador ? asegura que si equipoSeleccionado es nulo, se asigna una cadena vacía
       // El operador ?? asigna '' si el valor a la izquierda es nulo
       final equipoId = state.equipoSeleccionado?.id ?? '';
+
+      // Subir la imagen y obtener la URL
+      String? imageUrl = await imagenService.uploadImage(
+        file: state.imagenInicial!,
+        path:
+            'mantenimientos/$equipoId-${DateTime.now().millisecondsSinceEpoch}.jpg',
+      );
 
       final mantenimiento = Mantenimiento(
         descripcion: state.descripcion ?? '',
@@ -47,7 +70,8 @@ class MantenimientoFormCubit extends Cubit<MantenimientoFormState> {
         tipo: state.tipo ?? 'Correctivo',
         estado: 'Pendiente',
         fallas: state.fallas ?? [],
-        inspectorId: 'czuniga',
+        inspectorId: 'mcamareno',
+        fotoInicialUrl: imageUrl,
       );
 
       await repository.crear(mantenimiento);
@@ -67,6 +91,19 @@ class MantenimientoFormCubit extends Cubit<MantenimientoFormState> {
       emit(state.copyWith(equipos: equipos, isLoading: false));
     } catch (e) {
       emit(state.copyWith(errorMessage: e.toString(), isLoading: false));
+    }
+  }
+
+  Future<void> pickImage(ImageSource source) async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(
+      source: source == ImageSource.camera
+          ? ImageSource.camera
+          : ImageSource.gallery,
+    );
+
+    if (pickedFile != null) {
+      emit(state.copyWith(imagenInicial: File(pickedFile.path)));
     }
   }
 

@@ -91,7 +91,10 @@ class _HomePageState extends State<HomePage> {
           }
         },
         destinations: [
-          NavigationDestination(icon: Icon(Icons.add), label: "Contador"),
+          NavigationDestination(
+            icon: Icon(Icons.build),
+            label: "Mantenimientos",
+          ),
           NavigationDestination(icon: Icon(Icons.task), label: "Tareas"),
           NavigationDestination(
             icon: Icon(Icons.align_vertical_center_outlined),
