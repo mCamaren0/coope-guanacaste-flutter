@@ -3,7 +3,6 @@ import 'package:demo_1/core/home_provider.dart';
 import 'package:demo_1/core/maps.dart';
 import 'package:demo_1/features/03_provider_shared_preferences/provider/inspeccion_provider.dart';
 import 'package:demo_1/features/04_provider_database_sqflite/provider/tarea_provider.dart';
-import 'package:demo_1/features/06_bloc_cubit_api/bloc/form/mantenimiento_form_cubit.dart';
 import 'package:demo_1/features/06_bloc_cubit_api/bloc/list/mantenimiento_list_cubit.dart';
 import 'package:demo_1/features/05_bloc_provider/bloc/tarea_bloc.dart';
 import 'package:demo_1/core/theme.dart';
@@ -33,14 +32,6 @@ class MyApp extends StatelessWidget {
       // El registro del Bloc a nivel de la aplicación DI
       providers: [
         BlocProvider<TareaBloc>(create: (context) => TareaBloc()),
-        BlocProvider<MantenimientoFormCubit>(
-          create: (context) => MantenimientoFormCubit(
-            DependencyInjection.apiRepo,
-            DependencyInjection.equipoDatasource,
-            DependencyInjection.imagenService,
-            DependencyInjection.authLocalDataSource,
-          ),
-        ),
         BlocProvider(
           create: (context) => MantenimientoGetCubit(
             ucGetMantenimiento: DependencyInjection.ucGetMantenimiento,

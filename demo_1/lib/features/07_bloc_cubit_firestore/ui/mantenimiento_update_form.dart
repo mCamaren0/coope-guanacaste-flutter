@@ -202,12 +202,16 @@ class _MantenimientoUpdateFormState extends State<MantenimientoUpdateForm> {
                         )
                       : SizedBox.shrink(),
                   SizedBox(height: 20),
-                  Center(
-                    child: ElevatedButton(
-                      onPressed: isSubmitting ? null : () => cubit.submit(),
-                      child: const Text('Guardar'),
-                    ),
-                  ),
+                  state.isFinished
+                      ? SizedBox.shrink()
+                      : Center(
+                          child: ElevatedButton(
+                            onPressed: isSubmitting
+                                ? null
+                                : () => cubit.submit(),
+                            child: const Text('Guardar'),
+                          ),
+                        ),
                   isSubmitting
                       ? Center(child: CircularProgressIndicator())
                       : SizedBox.shrink(),

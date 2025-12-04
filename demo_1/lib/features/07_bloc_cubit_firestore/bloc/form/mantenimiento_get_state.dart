@@ -8,6 +8,7 @@ class MantenimientoGetState extends Equatable {
   final bool isLoading;
   final bool isSubmitting;
   final bool isSuccess;
+  final bool isFinished;
   final String? errorMessage;
   final String? id;
   final Mantenimiento? mantenimiento;
@@ -25,6 +26,7 @@ class MantenimientoGetState extends Equatable {
     this.isLoading = false,
     this.isSubmitting = false,
     this.isSuccess = false,
+    this.isFinished = false,
     this.errorMessage,
     this.mantenimiento,
     this.estado = '',
@@ -39,6 +41,7 @@ class MantenimientoGetState extends Equatable {
     bool? isLoading,
     bool? isSubmitting,
     bool? isSuccess,
+    bool? isFinished,
     String? errorMessage,
     Mantenimiento? mantenimiento,
     String? estado,
@@ -52,6 +55,7 @@ class MantenimientoGetState extends Equatable {
       isLoading: isLoading ?? this.isLoading,
       isSubmitting: isSubmitting ?? this.isSubmitting,
       isSuccess: isSuccess ?? this.isSuccess,
+      isFinished: isFinished ?? this.isFinished,
       errorMessage: errorMessage ?? this.errorMessage,
       mantenimiento: mantenimiento ?? this.mantenimiento,
       estado: estado ?? this.estado,
@@ -68,6 +72,7 @@ class MantenimientoGetState extends Equatable {
     isLoading,
     isSubmitting,
     isSuccess,
+    isFinished,
     errorMessage,
     mantenimiento,
     estado,

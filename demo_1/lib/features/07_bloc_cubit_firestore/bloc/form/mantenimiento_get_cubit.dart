@@ -53,6 +53,7 @@ class MantenimientoGetCubit extends Cubit<MantenimientoGetState> {
           estado: mantenimiento?.estado ?? '',
           equipoSeleccionado: selected,
           isLoading: false,
+          isFinished: mantenimiento?.estado == kEstados.last,
         ),
       );
     } catch (e) {

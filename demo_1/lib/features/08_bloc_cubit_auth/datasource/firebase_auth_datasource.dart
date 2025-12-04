@@ -3,9 +3,11 @@ import 'package:demo_1/features/08_bloc_cubit_auth/models/usuario.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class FirebaseAuthDataSource implements IFirebaseAuthDataSource {
+  final FirebaseAuth auth = FirebaseAuth.instance;
+
   @override
   Future<String?> signIn(Usuario usuario) async {
-    final result = await FirebaseAuth.instance.signInWithEmailAndPassword(
+    final result = await auth.signInWithEmailAndPassword(
       email: usuario.email,
       password: usuario.password,
     );
@@ -20,6 +22,6 @@ class FirebaseAuthDataSource implements IFirebaseAuthDataSource {
 
   @override
   Future<void> signOut() async {
-    await FirebaseAuth.instance.signOut();
+    await auth.signOut();
   }
 }

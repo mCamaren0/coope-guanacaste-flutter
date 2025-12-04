@@ -10,6 +10,8 @@ class MantenimientoFirestore {
   }
 
   Future<void> update(String id, Map<String, dynamic> data) async {
+    // set actualiza todo el documento,
+    // mientras que update solo los campos proporcionados
     await firestore.collection(collectionPath).doc(id).update(data);
   }
 }
